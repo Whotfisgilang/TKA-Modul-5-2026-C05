@@ -1,0 +1,25 @@
+services:
+
+  backend1:
+    build:
+      context: ./backend1
+    container_name: backend1
+    ports:
+      - "5001:5000"
+
+  backend2:
+    build:
+      context: ./backend2
+    container_name: backend2
+    ports:
+      - "5002:5000"
+
+  nginx:
+    build:
+      context: ./nginx
+    container_name: nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - backend1
+      - backend2
